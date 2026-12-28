@@ -78,6 +78,7 @@ services:
       # 模型三选一：MobileNetV2 小模型（224，约90%，快，官方默认）/ MobileNetV2Mid 中模型（224，约93%）/ InceptionV3 大模型（299，最准）
       MODEL: "InceptionV3"
       # API_KEY: "change-me"  # 可选鉴权，不设则不鉴权
+      # LOG: "off"  # 分类日志开关，默认开，off 关闭
 ```
 
 ```bash
@@ -127,5 +128,6 @@ ONNXRUNTIME_LIB=/path/to/libonnxruntime.so ./nsfwjs
 | `PORT` | `23456` | 监听端口 |
 | `MODEL` | `MobileNetV2` | 默认模型：MobileNetV2 / MobileNetV2Mid / InceptionV3 |
 | `API_KEY` | 空 | 设置后启用鉴权 |
+| `LOG` | 开 | 分类日志开关，`off` 关闭 |
 | `MODEL_DIR` | `model` | 模型目录 |
 | `ONNXRUNTIME_LIB` | `/usr/local/lib/libonnxruntime.so` | ONNX Runtime 共享库 |

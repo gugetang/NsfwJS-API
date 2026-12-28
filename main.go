@@ -227,9 +227,20 @@ func readImageField(w http.ResponseWriter, r *http.Request) []byte {
 }
 
 // logClassify 每次分类打一行日志：接口、模型、五类分数、耗时
+var logEnabled = os.Getenv("LOG") != "off" && os.Getenv("LOG") != "false" && os.Getenv("LOG") != "0"
+
 func logClassify(path, modelName string, probs []float64, start time.Time) {
+	if !logEnabled {
+		return
+	}
 	log.Printf("%s model=%s drawing=%.3f hentai=%.3f neutral=%.3f porn=%.3f sexy=%.3f %dms",
 		path, modelName, probs[0], probs[1], probs[2], probs[3], probs[4], time.Since(start).Milliseconds())
+}
+
+func logError(path, modelName string, err error) {
+	if logEnabled {
+		log.Printf("%s model=%s error=%v", path, modelName, err)
+	}
 }
 
 func main() {
@@ -307,7 +318,7 @@ func main() {
 		start := time.Now()
 		probs, err := m.classify(data)
 		if err != nil {
-			log.Printf("/classify model=%s error=%v", m.def.Name, err)
+			logError("/classify", m.def.Name, err)
 			writeJSON(w, 400, map[string]string{"error": err.Error()})
 			return
 		}
@@ -377,7 +388,7 @@ func main() {
 		start := time.Now()
 		probs, err := m.classify(data)
 		if err != nil {
-			log.Printf("/infer model=%s error=%v", m.def.Name, err)
+			logError("/infer", m.def.Name, err)
 			writeJSON(w, 400, map[string]string{"error": err.Error()})
 			return
 		}
