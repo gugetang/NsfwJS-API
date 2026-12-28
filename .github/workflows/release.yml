@@ -32,7 +32,7 @@ jobs:
         run: |
           mkdir -p dist/nsfwjs/model
           go build -trimpath -ldflags="-s -w" -o dist/nsfwjs/nsfwjs .
-          for f in mobilenet_v2.onnx mobilenet_v2_mid.onnx inception_v3.onnx; do curl -fsSL -o dist/nsfwjs/model/$f https://github.com/gugetang/nsfwjs/releases/download/models-v1/$f; done
+          for f in mobilenet_v2.onnx mobilenet_v2_mid.onnx inception_v3.onnx; do curl -fsSL -o dist/nsfwjs/model/$f https://github.com/gugetang/NsfwJS-API/releases/download/models-v1/$f; done
           cp README.md docker-compose.yml dist/nsfwjs/
           cp deploy/nsfwjs.service dist/nsfwjs/
           curl -fsSL -o /tmp/ort.tgz "https://github.com/microsoft/onnxruntime/releases/download/v1.23.2/onnxruntime-${{ matrix.ort }}-1.23.2.tgz"
