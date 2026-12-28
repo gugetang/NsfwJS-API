@@ -12,7 +12,7 @@ NSFWJS 的三个内置模型全部保留，五类分数全部真实输出：
 
 五类：`Drawing`（安全绘画/动漫）、`Hentai`（色情绘画）、`Neutral`（安全）、`Porn`（色情）、`Sexy`（性感非色情）。
 
-预处理与 NSFWJS 一致：归一化到 [0,1]，双线性缩放（alignCorners）。另外支持 WebP（原服务不支持）。
+预处理与 NSFWJS 一致：归一化到 [0,1]，双线性缩放（alignCorners）。
 
 ## 使用说明
 
