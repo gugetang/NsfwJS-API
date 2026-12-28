@@ -1,0 +1,10 @@
+services:
+  nsfwjs:
+    image: ghcr.io/gugetang/nsfwjs:latest
+    container_name: NsfwJS
+    restart: unless-stopped
+    ports:
+      - "23456:23456"
+    environment:
+      # API_KEY: "change-me"
+      PORT: "23456"
