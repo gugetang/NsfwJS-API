@@ -1,6 +1,6 @@
 # NsfwJS-API
 
-对 [NSFWJS](https://github.com/infinitered/nsfwjs) 进行封装，以提供 API。Go 实现，接口兼容 [arnidan/nsfw-api](https://github.com/arnidan/nsfw-api)。
+对 NSFWJS 进行封装，以提供 API。Go 实现。
 
 NSFWJS 的三个内置模型全部保留，五类分数全部真实输出：
 

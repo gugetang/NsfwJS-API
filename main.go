@@ -1,6 +1,6 @@
-// nsfwjs: 对 NSFWJS (infinitered/nsfwjs) 进行封装，以提供 API。
+// NsfwJS-API: 对 NSFWJS 进行封装，以提供 API。
 // 三个内置模型 MobileNetV2 / MobileNetV2Mid / InceptionV3，五类
-// Drawing / Hentai / Neutral / Porn / Sexy，接口兼容 arnidan/nsfw-api。
+// Drawing / Hentai / Neutral / Porn / Sexy。
 package main
 
 import (
@@ -281,7 +281,7 @@ func main() {
 		writeJSON(w, 200, out)
 	})
 
-	// POST /classify 兼容 arnidan/nsfw-api：默认返回五类分数对象
+	// POST /classify：默认返回五类分数对象
 	// ?model=MobileNetV2|MobileNetV2Mid|InceptionV3 选模型
 	// ?format=predictions&topk=3 返回 NSFWJS classify 的 [{className,probability}]
 	http.HandleFunc("/classify", auth(func(w http.ResponseWriter, r *http.Request) {
