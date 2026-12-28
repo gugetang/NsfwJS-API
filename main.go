@@ -20,9 +20,10 @@ import (
 	"strconv"
 	"strings"
 	"sync"
+	"time"
 
-	_ "golang.org/x/image/webp"
 	ort "github.com/yalue/onnxruntime_go"
+	_ "golang.org/x/image/webp"
 )
 
 var classes = []string{"drawing", "hentai", "neutral", "porn", "sexy"}
@@ -225,6 +226,12 @@ func readImageField(w http.ResponseWriter, r *http.Request) []byte {
 	return data
 }
 
+// logClassify 每次分类打一行日志：接口、模型、五类分数、耗时
+func logClassify(path, modelName string, probs []float64, start time.Time) {
+	log.Printf("%s model=%s drawing=%.3f hentai=%.3f neutral=%.3f porn=%.3f sexy=%.3f %dms",
+		path, modelName, probs[0], probs[1], probs[2], probs[3], probs[4], time.Since(start).Milliseconds())
+}
+
 func main() {
 	libPath := os.Getenv("ONNXRUNTIME_LIB")
 	if libPath == "" {
@@ -265,7 +272,7 @@ func main() {
 			return
 		}
 		writeJSON(w, 200, map[string]any{
-			"service": "nsfwjs", "status": "ok", "defaultModel": defaultModel,
+			"service": "NsfwJS-API", "status": "ok", "defaultModel": defaultModel,
 			"models":  []string{"MobileNetV2", "MobileNetV2Mid", "InceptionV3"},
 			"classes": classNames,
 		})
@@ -297,11 +304,14 @@ func main() {
 		if data == nil {
 			return
 		}
+		start := time.Now()
 		probs, err := m.classify(data)
 		if err != nil {
+			log.Printf("/classify model=%s error=%v", m.def.Name, err)
 			writeJSON(w, 400, map[string]string{"error": err.Error()})
 			return
 		}
+		logClassify("/classify", m.def.Name, probs, start)
 		if r.URL.Query().Get("format") == "predictions" {
 			topk, _ := strconv.Atoi(r.URL.Query().Get("topk"))
 			writeJSON(w, 200, predictions(probs, topk))
@@ -333,7 +343,11 @@ func main() {
 			}
 			data, _ := io.ReadAll(f)
 			f.Close()
+			start := time.Now()
 			probs, err := m.classify(data)
+			if err == nil {
+				logClassify("/classify-many", m.def.Name, probs, start)
+			}
 			if err != nil {
 				results = append(results, map[string]string{"error": err.Error()})
 			} else if r.URL.Query().Get("format") == "predictions" {
@@ -360,11 +374,14 @@ func main() {
 		if data == nil {
 			return
 		}
+		start := time.Now()
 		probs, err := m.classify(data)
 		if err != nil {
+			log.Printf("/infer model=%s error=%v", m.def.Name, err)
 			writeJSON(w, 400, map[string]string{"error": err.Error()})
 			return
 		}
+		logClassify("/infer", m.def.Name, probs, start)
 		writeJSON(w, 200, map[string]any{
 			"model": m.def.Name, "classes": classNames,
 			"logits": probs, "predictions": predictions(probs, 5),
@@ -416,6 +433,7 @@ func main() {
 			}
 			frames = append(frames, map[string]any{"index": i, "scores": scores(probs)})
 		}
+		logClassify("/classify-gif", m.def.Name, maxProbs, time.Now())
 		writeJSON(w, 200, map[string]any{
 			"model": m.def.Name, "totalFrames": len(g.Image),
 			"frames": frames, "max": scores(maxProbs),
