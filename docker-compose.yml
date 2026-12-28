@@ -11,3 +11,8 @@ services:
       MODEL: "InceptionV3"
       # API_KEY: "change-me"  # 可选鉴权，不设则不鉴权
       # LOG: "off"  # 分类日志开关，默认开，off 关闭
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
