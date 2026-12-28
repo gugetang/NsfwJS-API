@@ -1,4 +1,4 @@
-# nsfwjs
+# NsfwJS-API
 
 对 [NSFWJS](https://github.com/infinitered/nsfwjs) 进行封装，以提供 API。Go 实现，接口兼容 [arnidan/nsfw-api](https://github.com/arnidan/nsfw-api)。
 
@@ -50,11 +50,24 @@ curl http://localhost:23456/health
 
 ### 1. Docker Compose（推荐）
 
+```yaml
+services:
+  nsfwjs-api:
+    image: ghcr.io/gugetang/nsfwjs-api:latest
+    container_name: NsfwJS
+    restart: unless-stopped
+    init: true
+    ports:
+      - "23456:23456"
+    environment:
+      # 模型三选一：MobileNetV2 小模型（224，约90%，快，官方默认）/ MobileNetV2Mid 中模型（224，约93%）/ InceptionV3 大模型（299，最准）
+      MODEL: "InceptionV3"
+      # API_KEY: "change-me"  # 可选鉴权，不设则不鉴权
+```
+
 ```bash
 docker compose up -d
 ```
-
-默认映射 `23456:23456`。
 
 ### 2. Docker 单命令
 
@@ -62,13 +75,13 @@ docker compose up -d
 docker run -d --name NsfwJS --restart unless-stopped \
   -p 23456:23456 \
   -e MODEL=MobileNetV2 \
-  ghcr.io/gugetang/nsfwjs:latest
+  ghcr.io/gugetang/nsfwjs-api:latest
 ```
 
 ### 3. 二进制 + systemd
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/gugetang/nsfwjs/main/deploy/install.sh | bash
+curl -fsSL https://raw.githubusercontent.com/gugetang/NsfwJS-API/main/deploy/install.sh | bash
 # 监听 23456，systemctl status nsfwjs
 ```
 
@@ -90,7 +103,7 @@ ONNXRUNTIME_LIB=/path/to/libonnxruntime.so ./nsfwjs
 
 ### 5. 1Panel / 宝塔等面板
 
-用上面的 docker-compose.yml 在面板里建编排即可，镜像 `ghcr.io/gugetang/nsfwjs:latest`，端口按需改映射。
+用上面的 docker-compose.yml 在面板里建编排即可，镜像 `ghcr.io/gugetang/nsfwjs-api:latest`，端口按需改映射。
 
 ## 环境变量
 

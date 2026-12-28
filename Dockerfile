@@ -21,7 +21,7 @@ COPY model /app/model
 ARG MODELS_TAG=models-v1
 RUN for f in mobilenet_v2.onnx mobilenet_v2_mid.onnx inception_v3.onnx; do \
       if [ ! -s "/app/model/$f" ]; then \
-        curl -fsSL -o "/app/model/$f" "https://github.com/gugetang/nsfwjs/releases/download/${MODELS_TAG}/$f"; \
+        curl -fsSL -o "/app/model/$f" "https://github.com/gugetang/NsfwJS-API/releases/download/${MODELS_TAG}/$f"; \
       fi; \
     done && ls -lh /app/model
 ENV PORT=23456 MODEL_DIR=/app/model MODEL=MobileNetV2 ONNXRUNTIME_LIB=/usr/local/lib/libonnxruntime.so

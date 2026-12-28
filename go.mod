@@ -1,4 +1,4 @@
-module nsfwjs
+module nsfwjs-api
 
 go 1.23
 

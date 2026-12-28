@@ -1,10 +1,12 @@
 services:
-  nsfwjs:
-    image: ghcr.io/gugetang/nsfwjs:latest
+  nsfwjs-api:
+    image: ghcr.io/gugetang/nsfwjs-api:latest
     container_name: NsfwJS
     restart: unless-stopped
+    init: true
     ports:
       - "23456:23456"
     environment:
-      # API_KEY: "change-me"
-      PORT: "23456"
+      # 模型三选一：MobileNetV2 小模型（224，约90%，快，官方默认）/ MobileNetV2Mid 中模型（224，约93%）/ InceptionV3 大模型（299，最准）
+      MODEL: "InceptionV3"
+      # API_KEY: "change-me"  # 可选鉴权，不设则不鉴权
