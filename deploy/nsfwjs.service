@@ -1,0 +1,18 @@
+[Unit]
+Description=nsfwjs image classification API
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/nsfwjs
+ExecStart=/opt/nsfwjs/nsfwjs
+Environment=PORT=23456
+Environment=MODEL_DIR=/opt/nsfwjs/model
+Environment=MODEL=MobileNetV2
+Environment=ONNXRUNTIME_LIB=/opt/nsfwjs/libonnxruntime.so
+# Environment=API_KEY=change-me
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
