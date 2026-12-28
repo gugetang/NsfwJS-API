@@ -9,9 +9,9 @@ case "$ARCH" in
 esac
 VERSION=${VERSION:-latest}
 if [ "$VERSION" = "latest" ]; then
-  URL="https://github.com/gugetang/nsfwjs/releases/latest/download/nsfwjs-linux-${GOARCH}.tar.gz"
+  URL="https://github.com/gugetang/NsfwJS-API/releases/latest/download/nsfwjs-linux-${GOARCH}.tar.gz"
 else
-  URL="https://github.com/gugetang/nsfwjs/releases/download/${VERSION}/nsfwjs-linux-${GOARCH}.tar.gz"
+  URL="https://github.com/gugetang/NsfwJS-API/releases/download/${VERSION}/nsfwjs-linux-${GOARCH}.tar.gz"
 fi
 echo "downloading $URL"
 curl -fsSL "$URL" -o /tmp/nsfwjs.tar.gz
